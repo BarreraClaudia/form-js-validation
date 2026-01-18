@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atma:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <title>Form</title>
+</head>
+
+<body>
+
+    <form novalidate>
+        <h1 class="form-title">Random Form</h1>
+
+        <div class="form-group">
+            <label for="email">Email*</label>
+            <input type="email" id="email" name="email" required>
+            <span class="email-error form-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="country">Country*</label>
+            <input type="text" id="country" name="country" required>
+            <span class="country-error form-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="zip-code">Zip Code*</label>
+            <input type="text" id="zip-code" name="zip-code" required pattern="^\d{5}(-\d{4})?$">
+            <span class="zip-code-error form-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password" required>Password*</label>
+            <input type="password" id="password" name="password"
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" required>
+            <span class="password-error form-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="confirm-password" required>Confirm Password*</label>
+            <input type="password" id="confirm-password" name="confirm-password" required>
+            <span class="confirm-password-error form-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="submit-btn confetti-button">Submit</button>
+    </form>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+    <script src="./validateForm.js"></script>
+</body>
+
+</html>
